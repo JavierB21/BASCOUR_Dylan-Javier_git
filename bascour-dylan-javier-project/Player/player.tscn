@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://6rd7ybeflc6t"]
+
+[ext_resource type="Texture2D" uid="uid://1msbk655o2fx" path="res://Player/Sprites/SpriteSheet.png" id="1_l8h54"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_tkxal"]
+
+[node name="Player" type="CharacterBody2D" unique_id=844399315]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1640727121]
+shape = SubResource("CircleShape2D_tkxal")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=758983868]
+texture = ExtResource("1_l8h54")
+hframes = 4
+vframes = 7
