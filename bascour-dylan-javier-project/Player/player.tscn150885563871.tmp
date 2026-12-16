@@ -1,0 +1,109 @@
+[gd_scene format=3 uid="uid://6rd7ybeflc6t"]
+
+[ext_resource type="Script" uid="uid://bxfywoweo4km6" path="res://Player/Scripts/Player.gd" id="1_4ntmi"]
+[ext_resource type="Texture2D" uid="uid://1msbk655o2fx" path="res://Player/Sprites/SpriteSheet.png" id="1_l8h54"]
+[ext_resource type="Script" uid="uid://bq0jjylbkwnpn" path="res://Player/Scripts/player_state_machine.gd" id="3_btcbx"]
+[ext_resource type="Script" uid="uid://em65v078s3ih" path="res://Player/Scripts/state_idle.gd" id="4_gwnis"]
+[ext_resource type="Script" uid="uid://c5yd7tfr7me8y" path="res://Player/Scripts/state_walk.gd" id="5_k53q1"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_tkxal"]
+radius = 8.062258
+
+[sub_resource type="Animation" id="Animation_4ntmi"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_btcbx"]
+resource_name = "walk_down"
+length = 0.33333334
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [0, 4, 8, 12]
+}
+
+[sub_resource type="Animation" id="Animation_gwnis"]
+resource_name = "walk_side"
+length = 0.33333334
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [3, 7, 11, 15]
+}
+
+[sub_resource type="Animation" id="Animation_k53q1"]
+resource_name = "walk_up"
+length = 0.33333334
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [1, 5, 9, 13]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_fhl08"]
+_data = {
+&"RESET": SubResource("Animation_4ntmi"),
+&"walk_down": SubResource("Animation_btcbx"),
+&"walk_side": SubResource("Animation_gwnis"),
+&"walk_up": SubResource("Animation_k53q1")
+}
+
+[node name="Player" type="CharacterBody2D" unique_id=844399315]
+position = Vector2(0, -1)
+script = ExtResource("1_4ntmi")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1640727121]
+shape = SubResource("CircleShape2D_tkxal")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=758983868]
+position = Vector2(0, -1)
+texture = ExtResource("1_l8h54")
+hframes = 4
+vframes = 7
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1711896016]
+libraries/ = SubResource("AnimationLibrary_fhl08")
+
+[node name="StateMachine" type="Node" parent="." unique_id=1201344375]
+script = ExtResource("3_btcbx")
+
+[node name="Idle" type="Node" parent="StateMachine" unique_id=1060056745]
+script = ExtResource("4_gwnis")
+
+[node name="Walk" type="Node" parent="StateMachine" unique_id=864999182]
+script = ExtResource("5_k53q1")

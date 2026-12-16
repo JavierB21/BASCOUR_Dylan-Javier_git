@@ -2,6 +2,9 @@
 
 [ext_resource type="Script" uid="uid://bxfywoweo4km6" path="res://Player/Scripts/Player.gd" id="1_4ntmi"]
 [ext_resource type="Texture2D" uid="uid://1msbk655o2fx" path="res://Player/Sprites/SpriteSheet.png" id="1_l8h54"]
+[ext_resource type="Script" uid="uid://bq0jjylbkwnpn" path="res://Player/Scripts/player_state_machine.gd" id="3_btcbx"]
+[ext_resource type="Script" uid="uid://em65v078s3ih" path="res://Player/Scripts/state_idle.gd" id="4_gwnis"]
+[ext_resource type="Script" uid="uid://c5yd7tfr7me8y" path="res://Player/Scripts/state_walk.gd" id="5_k53q1"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_tkxal"]
 radius = 8.062258
@@ -95,3 +98,12 @@ vframes = 7
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1711896016]
 libraries/ = SubResource("AnimationLibrary_fhl08")
+
+[node name="StateMachine" type="Node" parent="." unique_id=1201344375]
+script = ExtResource("3_btcbx")
+
+[node name="Idle" type="Node" parent="StateMachine" unique_id=1060056745]
+script = ExtResource("4_gwnis")
+
+[node name="Walk" type="Node" parent="StateMachine" unique_id=864999182]
+script = ExtResource("5_k53q1")
