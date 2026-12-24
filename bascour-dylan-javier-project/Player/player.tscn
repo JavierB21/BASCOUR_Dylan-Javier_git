@@ -85,6 +85,7 @@ _data = {
 
 [node name="Player" type="CharacterBody2D" unique_id=844399315]
 position = Vector2(0, -1)
+collision_mask = 16
 script = ExtResource("1_4ntmi")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1640727121]
@@ -107,3 +108,5 @@ script = ExtResource("4_gwnis")
 
 [node name="Walk" type="Node" parent="StateMachine" unique_id=864999182]
 script = ExtResource("5_k53q1")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1554780384]
