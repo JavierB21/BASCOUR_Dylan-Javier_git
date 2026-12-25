@@ -4,7 +4,7 @@ class_name State_Walk extends State
 @export var move_speed : float = 100.0
 
 @onready var idle: State = $"../Idle"
-
+@onready var attack: State = $"../Attack"
 
 ##que se passe t'il quand le joueur entre dans cet état ?
 func Enter() -> void:
@@ -35,4 +35,6 @@ func Physics( _delta : float ) -> State:
 
 ## Que se passe-t-il avec les événements d'entrée dans cet état ?
 func HandleInput( _event: InputEvent ) -> State:
-	return null 
+		if  _event.is_action_pressed("Attack"):
+			return attack
+		return null 

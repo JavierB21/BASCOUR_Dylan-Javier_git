@@ -5,6 +5,9 @@
 [ext_resource type="Script" uid="uid://bq0jjylbkwnpn" path="res://Player/Scripts/player_state_machine.gd" id="3_btcbx"]
 [ext_resource type="Script" uid="uid://em65v078s3ih" path="res://Player/Scripts/state_idle.gd" id="4_gwnis"]
 [ext_resource type="Script" uid="uid://c5yd7tfr7me8y" path="res://Player/Scripts/state_walk.gd" id="5_k53q1"]
+[ext_resource type="Script" uid="uid://docnarsg6pchh" path="res://Player/Scripts/state_attack.gd" id="6_od3ui"]
+[ext_resource type="Texture2D" uid="uid://ch4xo10uhs5hn" path="res://Player/Sprites/SpriteSheetArc.png" id="6_vtle1"]
+[ext_resource type="Texture2D" uid="uid://bp5oeay1j8k6w" path="res://Player/Sprites/SpriteInHand.png" id="7_od3ui"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_tkxal"]
 radius = 8.062258
@@ -22,6 +25,54 @@ tracks/0/keys = {
 "transitions": PackedFloat32Array(1),
 "update": 1,
 "values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_fhl08"]
+resource_name = "attack_down"
+length = 0.33333334
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [16]
+}
+
+[sub_resource type="Animation" id="Animation_vtle1"]
+resource_name = "attack_side"
+length = 0.33333334
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [19]
+}
+
+[sub_resource type="Animation" id="Animation_od3ui"]
+resource_name = "attack_up"
+length = 0.33333334
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [17]
 }
 
 [sub_resource type="Animation" id="Animation_btcbx"]
@@ -78,6 +129,9 @@ tracks/0/keys = {
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_fhl08"]
 _data = {
 &"RESET": SubResource("Animation_4ntmi"),
+&"attack_down": SubResource("Animation_fhl08"),
+&"attack_side": SubResource("Animation_vtle1"),
+&"attack_up": SubResource("Animation_od3ui"),
 &"walk_down": SubResource("Animation_btcbx"),
 &"walk_side": SubResource("Animation_gwnis"),
 &"walk_up": SubResource("Animation_k53q1")
@@ -111,4 +165,19 @@ script = ExtResource("4_gwnis")
 [node name="Walk" type="Node" parent="StateMachine" unique_id=864999182]
 script = ExtResource("5_k53q1")
 
+[node name="Attack" type="Node" parent="StateMachine" unique_id=671643438]
+script = ExtResource("6_od3ui")
+
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1554780384]
+
+[node name="Arme" type="Node2D" parent="." unique_id=622862602]
+visible = false
+
+[node name="Slash" type="Sprite2D" parent="Arme" unique_id=289452502]
+position = Vector2(0.5, -0.5)
+scale = Vector2(1.0263158, 1.0294118)
+texture = ExtResource("6_vtle1")
+hframes = 6
+
+[node name="Dague" type="Sprite2D" parent="Arme" unique_id=1879733476]
+texture = ExtResource("7_od3ui")
