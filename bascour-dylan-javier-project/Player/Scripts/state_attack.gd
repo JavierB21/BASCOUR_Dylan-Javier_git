@@ -1,5 +1,10 @@
 class_name State_Attack extends State
 
+@export_range(1,20,0.5) var decelerate_speed : float = 5.0
+
+@export var attack_sound : AudioStream
+@onready var audio : AudioStreamPlayer2D = $"../../Audio/AudioStreamPlayer2D"
+
 @onready var walk: State = $"../Walk"
 @onready var idle: State = $"../Idle"
 @onready var arme: Node2D = $"../../Arme"
@@ -36,6 +41,10 @@ func Enter() -> void:
 	player.animation_player.play("attack_" + dir)
 	player.animation_player.animation_finished.connect(EndAttack)
 	
+	audio.stream = attack_sound
+	audio.pitch_scale = randf_range(0.9, 1.1)
+	audio.play()
+	
 func EndAttack(_anim_name : StringName) -> void:
 	attacking = false
 ##que se passe t'il quand le joueur quitte cet état ?
@@ -46,7 +55,7 @@ func Exit() -> void:
 
 func Process( _delta : float ) -> State:
 
-	player.velocity = Vector2.ZERO
+	player.velocity -= player.velocity * decelerate_speed * _delta
 	if not attacking:
 		return idle if player.direction == Vector2.ZERO else walk
 	return null

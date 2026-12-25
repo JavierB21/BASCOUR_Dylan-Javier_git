@@ -7,6 +7,7 @@
 [ext_resource type="Script" uid="uid://c5yd7tfr7me8y" path="res://Player/Scripts/state_walk.gd" id="5_k53q1"]
 [ext_resource type="Script" uid="uid://docnarsg6pchh" path="res://Player/Scripts/state_attack.gd" id="6_od3ui"]
 [ext_resource type="Texture2D" uid="uid://ch4xo10uhs5hn" path="res://Player/Sprites/SpriteSheetArc.png" id="6_vtle1"]
+[ext_resource type="AudioStream" uid="uid://bpdlcbtdr1y1g" path="res://Player/Audio/Slash4.wav" id="7_00tjw"]
 [ext_resource type="Texture2D" uid="uid://bp5oeay1j8k6w" path="res://Player/Sprites/SpriteInHand.png" id="7_od3ui"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_tkxal"]
@@ -167,6 +168,7 @@ script = ExtResource("5_k53q1")
 
 [node name="Attack" type="Node" parent="StateMachine" unique_id=671643438]
 script = ExtResource("6_od3ui")
+attack_sound = ExtResource("7_00tjw")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1554780384]
 
@@ -181,3 +183,8 @@ hframes = 6
 
 [node name="Dague" type="Sprite2D" parent="Arme" unique_id=1879733476]
 texture = ExtResource("7_od3ui")
+
+[node name="Audio" type="Node2D" parent="." unique_id=1508212148]
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="Audio" unique_id=727039315]
+max_polyphony = 4
