@@ -9,6 +9,8 @@
 [ext_resource type="Texture2D" uid="uid://ch4xo10uhs5hn" path="res://Player/Sprites/SpriteSheetArc.png" id="6_vtle1"]
 [ext_resource type="AudioStream" uid="uid://bpdlcbtdr1y1g" path="res://Player/Audio/Slash4.wav" id="7_00tjw"]
 [ext_resource type="Texture2D" uid="uid://bp5oeay1j8k6w" path="res://Player/Sprites/SpriteInHand.png" id="7_od3ui"]
+[ext_resource type="Script" uid="uid://bmt7x6b6sbtv4" path="res://Player/Scripts/Player_interactions.gd" id="10_apopc"]
+[ext_resource type="PackedScene" uid="uid://dlek456di6eih" path="res://GeneralNodes/Hurtbox/hut_box.tscn" id="10_x3vf3"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_tkxal"]
 radius = 8.062258
@@ -138,6 +140,8 @@ _data = {
 &"walk_up": SubResource("Animation_k53q1")
 }
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_ekx32"]
+
 [node name="Player" type="CharacterBody2D" unique_id=844399315]
 position = Vector2(0, -1)
 collision_mask = 16
@@ -168,6 +172,7 @@ script = ExtResource("5_k53q1")
 
 [node name="Attack" type="Node" parent="StateMachine" unique_id=671643438]
 script = ExtResource("6_od3ui")
+decelerate_speed = 16.5
 attack_sound = ExtResource("7_00tjw")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1554780384]
@@ -188,3 +193,20 @@ texture = ExtResource("7_od3ui")
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="Audio" unique_id=727039315]
 max_polyphony = 4
+
+[node name="Interactions" type="Node2D" parent="." unique_id=771136840]
+rotation = 0.05084134
+script = ExtResource("10_apopc")
+
+[node name="HurtBox" parent="Interactions" unique_id=622163516 instance=ExtResource("10_x3vf3")]
+position = Vector2(0, 14.000001)
+rotation = 3.1415927
+scale = Vector2(1.2688719, -1.0956676)
+collision_mask = 256
+monitoring = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactions/HurtBox" unique_id=845732338]
+rotation = 4.6742954
+scale = Vector2(0.7436581, 0.7303766)
+shape = SubResource("CircleShape2D_ekx32")
+debug_color = Color(0.88502663, 0.24231666, 0.57393444, 0.41960785)
