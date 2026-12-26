@@ -5,11 +5,15 @@ class_name State_Attack extends State
 @export var attack_sound : AudioStream
 @onready var audio : AudioStreamPlayer2D = $"../../Audio/AudioStreamPlayer2D"
 
+
 @onready var walk: State = $"../Walk"
 @onready var idle: State = $"../Idle"
 @onready var arme: Node2D = $"../../Arme"
 @onready var slash: Sprite2D = $"../../Arme/Slash"
 @onready var dague: Sprite2D = $"../../Arme/Dague"
+@onready var hurt_box: HurtBox = $"../../Interactions/HurtBox"
+
+
 
 var attacking : bool = false
 
@@ -23,6 +27,7 @@ const POSES = {
 ##que se passe t'il quand le joueur entre dans cet état ?
 func Enter() -> void:
 	attacking = true
+	hurt_box.monitoring = true
 	var dir := "down"
 	if player.cardinal_direction == Vector2.UP:
 		dir = "up"
@@ -44,9 +49,11 @@ func Enter() -> void:
 	audio.stream = attack_sound
 	audio.pitch_scale = randf_range(0.9, 1.1)
 	audio.play()
+	await get_tree().create_timer( 0.075 ).timeout
 	
 func EndAttack(_anim_name : StringName) -> void:
 	attacking = false
+	hurt_box.monitoring = false
 ##que se passe t'il quand le joueur quitte cet état ?
 func Exit() -> void:
 	arme.visible = false
