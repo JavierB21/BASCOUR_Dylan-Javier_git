@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://dffkpj0n0mdj1" path="res://Tile Maps/Map-01.tscn" id="2_wt17y"]
 [ext_resource type="Texture2D" uid="uid://m8k01aac31uk" path="res://Tile Maps/Sprites/TilesetNature.png" id="3_m8u5f"]
 [ext_resource type="Texture2D" uid="uid://bcfvbewy0m58i" path="res://Tile Maps/Sprites/TilesetTemple.png" id="4_is3ju"]
+[ext_resource type="PackedScene" uid="uid://dic1htd3m1tmq" path="res://Enemies/Slime/Slime.tscn" id="6_4bqqs"]
 [ext_resource type="PackedScene" uid="uid://dc0hlv7hcswo7" path="res://Props/Plants/plant.tscn" id="6_ynsuh"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_is3ju"]
@@ -908,3 +909,17 @@ position = Vector2(179, 63)
 
 [node name="Plant3" parent="." unique_id=2089730895 instance=ExtResource("6_ynsuh")]
 position = Vector2(175, 89)
+
+[node name="Slime" parent="." unique_id=155579732 instance=ExtResource("6_4bqqs")]
+position = Vector2(325, 111)
+comportement = 0
+
+[node name="Slime2" parent="." unique_id=1704596714 instance=ExtResource("6_4bqqs")]
+position = Vector2(263, 178)
+comportement = 2
+
+[node name="Slime3" parent="." unique_id=1725953663 instance=ExtResource("6_4bqqs")]
+position = Vector2(98, 50)
+
+[node name="Slime4" parent="." unique_id=1217481064 instance=ExtResource("6_4bqqs")]
+position = Vector2(421, 44)
