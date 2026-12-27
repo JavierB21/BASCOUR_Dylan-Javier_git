@@ -1,0 +1,99 @@
+[gd_scene format=3 uid="uid://cdgrjscaai8pt"]
+
+[sub_resource type="Theme" id="Theme_214tt"]
+
+[node name="Menu" type="Control" unique_id=177212940]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_214tt")
+
+[node name="Fond" type="ColorRect" parent="." unique_id=1437751964]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.078431375, 0.13725491, 0.11764706, 1)
+
+[node name="Titre" type="Label" parent="." unique_id=1227577378]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -59.0
+offset_top = -33.0
+offset_right = 59.0
+offset_bottom = -10.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "DOODOO PROJECT"
+horizontal_alignment = 1
+
+[node name="Boutons" type="VBoxContainer" parent="." unique_id=682937363]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -28.0
+offset_top = -1.0
+offset_right = 21.0
+offset_bottom = 104.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 6
+alignment = 1
+
+[node name="Jouer" type="Button" parent="Boutons" unique_id=45083453]
+layout_mode = 2
+text = "Jouer
+"
+
+[node name="Crédits" type="Button" parent="Boutons" unique_id=1788926057]
+layout_mode = 2
+text = "Crédits
+"
+
+[node name="Quitter" type="Button" parent="Boutons" unique_id=2138564327]
+layout_mode = 2
+text = "Quitter
+"
+
+[node name="PanneauCredits" type="PanelContainer" parent="." unique_id=846548688]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanneauCredits" unique_id=2017657792]
+layout_mode = 2
+
+[node name="lescrediiits" type="Label" parent="PanneauCredits/VBoxContainer" unique_id=399293818]
+layout_mode = 2
+text = " Jeu fait par Dylan-Javier Bascour
+Graphismes & sons : Ninja Adventure
+par Pixel-boy & AAA (CC0)
+(tutos de Michael games)
+Moteur : Godot 4"
+
+[node name="Retour" type="Button" parent="PanneauCredits/VBoxContainer" unique_id=1009202677]
+layout_mode = 2
+text = "Retour"
