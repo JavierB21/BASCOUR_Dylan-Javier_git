@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://dolrtydh7fknb"]
+
+[ext_resource type="Script" uid="uid://cv0b8bgbo2d8d" path="res://HUD/HUD.gd" id="1_f31rt"]
+
+[node name="Hud" type="CanvasLayer" unique_id=2044202016]
+script = ExtResource("1_f31rt")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1920958207]
+offset_transform_enabled = true
+offset_transform_position = Vector2(4, 4)

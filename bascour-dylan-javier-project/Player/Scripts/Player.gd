@@ -8,6 +8,7 @@ var direction : Vector2 = Vector2.ZERO
 @onready var state_machine: PlayerStateMachine = $StateMachine
 
 signal DirectionChanged( new_direction: Vector2 )
+signal HpChanged( hp : int, max_hp : int )
 
 @export var max_hp : int = 12
 var hp : int = 12
@@ -84,6 +85,7 @@ func TakeDamage( damage : int ) -> void:
 	if invincible > 0:
 		return
 	hp -= damage
+	HpChanged.emit( hp, max_hp )
 	invincible = 1.0
 	print("Vie du joueur : ", hp, " / ", max_hp)
 	if hp <= 0:
