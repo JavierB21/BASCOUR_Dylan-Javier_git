@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://87i5l2sq570m"]
 
 [ext_resource type="AudioStream" uid="uid://c6o4xi7ayes54" path="res://Assets/Audio/Jingles/GameOver3.wav" id="1_cj7e5"]
-[ext_resource type="Script" uid="uid://cln0kexnigoll" path="res://HUD/game_over.gd" id="1_lsmfn"]
+[ext_resource type="Script" uid="uid://cln0kexnigoll" path="res://UI/HUD/game_over.gd" id="1_lsmfn"]
 
 [node name="GameOver" type="CanvasLayer" unique_id=1984031520]
 process_mode = 3

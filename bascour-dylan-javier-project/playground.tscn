@@ -6,7 +6,8 @@
 [ext_resource type="Texture2D" uid="uid://bcfvbewy0m58i" path="res://Tile Maps/Sprites/TilesetTemple.png" id="4_is3ju"]
 [ext_resource type="PackedScene" uid="uid://dic1htd3m1tmq" path="res://Enemies/Slime/Slime.tscn" id="6_4bqqs"]
 [ext_resource type="PackedScene" uid="uid://dc0hlv7hcswo7" path="res://Props/Plants/plant.tscn" id="6_ynsuh"]
-[ext_resource type="PackedScene" uid="uid://dolrtydh7fknb" path="res://HUD/HUD.tscn" id="7_ynsuh"]
+[ext_resource type="PackedScene" uid="uid://dolrtydh7fknb" path="res://UI/HUD/HUD.tscn" id="7_ynsuh"]
+[ext_resource type="PackedScene" uid="uid://87i5l2sq570m" path="res://UI/HUD/GameOver.tscn" id="8_v7dth"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_is3ju"]
 texture = ExtResource("3_m8u5f")
@@ -926,3 +927,5 @@ position = Vector2(98, 50)
 position = Vector2(421, 44)
 
 [node name="Hud" parent="." unique_id=2044202016 instance=ExtResource("7_ynsuh")]
+
+[node name="GameOver" parent="." unique_id=1984031520 instance=ExtResource("8_v7dth")]
