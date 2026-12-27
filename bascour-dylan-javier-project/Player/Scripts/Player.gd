@@ -9,7 +9,7 @@ var direction : Vector2 = Vector2.ZERO
 
 signal DirectionChanged( new_direction: Vector2 )
 signal HpChanged( hp : int, max_hp : int )
-
+signal pludepvmdr
 @export var max_hp : int = 12
 var hp : int = 12
 var invincible : float = 0.0
@@ -21,7 +21,6 @@ func _ready():
 	hp = max_hp
 	hit_box.Damaged.connect( TakeDamage )
 	pass 
-
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
@@ -89,4 +88,4 @@ func TakeDamage( damage : int ) -> void:
 	invincible = 1.0
 	print("Vie du joueur : ", hp, " / ", max_hp)
 	if hp <= 0:
-		get_tree().reload_current_scene()
+		pludepvmdr.emit()
