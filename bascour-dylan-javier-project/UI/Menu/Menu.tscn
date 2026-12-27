@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://cdgrjscaai8pt"]
 
+[ext_resource type="Script" uid="uid://cfpjf0ko6u4cy" path="res://UI/Menu/Menu.gd" id="1_578mu"]
+
 [sub_resource type="Theme" id="Theme_214tt"]
 
 [node name="Menu" type="Control" unique_id=177212940]
@@ -10,6 +12,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 theme = SubResource("Theme_214tt")
+script = ExtResource("1_578mu")
 
 [node name="Fond" type="ColorRect" parent="." unique_id=1437751964]
 layout_mode = 1
@@ -58,7 +61,7 @@ layout_mode = 2
 text = "Jouer
 "
 
-[node name="Crédits" type="Button" parent="Boutons" unique_id=1788926057]
+[node name="Credits" type="Button" parent="Boutons" unique_id=1788926057]
 layout_mode = 2
 text = "Crédits
 "

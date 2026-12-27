@@ -5,7 +5,7 @@ extends Control
 @onready var quitter : Button = $Boutons/Quitter
 @onready var panneau : PanelContainer = $PanneauCredits
 @onready var retour : Button = $PanneauCredits/VBoxContainer/Retour
-
+@onready var boutons : VBoxContainer = $Boutons
 
 func _ready() -> void:
 	jouer.pressed.connect( Jouer )
@@ -21,11 +21,13 @@ func Jouer() -> void:
 
 
 func Credits() -> void:
+	boutons.visible = false
 	panneau.visible = true
 	retour.grab_focus()
 
 
 func Retour() -> void:
+	boutons.visible = true
 	panneau.visible = false
 	credits.grab_focus()
 
