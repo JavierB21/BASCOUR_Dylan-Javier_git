@@ -11,6 +11,7 @@
 [ext_resource type="Texture2D" uid="uid://bp5oeay1j8k6w" path="res://Player/Sprites/SpriteInHand.png" id="7_od3ui"]
 [ext_resource type="Script" uid="uid://bmt7x6b6sbtv4" path="res://Player/Scripts/Player_interactions.gd" id="10_apopc"]
 [ext_resource type="PackedScene" uid="uid://dlek456di6eih" path="res://GeneralNodes/Hurtbox/hut_box.tscn" id="10_x3vf3"]
+[ext_resource type="PackedScene" uid="uid://cfxj3f7ml0tvq" path="res://GeneralNodes/Hitbox/hit_box.tscn" id="12_5htga"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_tkxal"]
 radius = 8.062258
@@ -142,6 +143,9 @@ _data = {
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_ekx32"]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ekx32"]
+size = Vector2(10, 12)
+
 [node name="Player" type="CharacterBody2D" unique_id=844399315 groups=["player"]]
 position = Vector2(0, -1)
 collision_mask = 16
@@ -210,3 +214,9 @@ rotation = 4.6742954
 scale = Vector2(0.7436581, 0.7303766)
 shape = SubResource("CircleShape2D_ekx32")
 debug_color = Color(0.88502663, 0.24231666, 0.57393444, 0.41960785)
+
+[node name="HitBox" parent="." unique_id=388145624 instance=ExtResource("12_5htga")]
+collision_layer = 512
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitBox" unique_id=494163019]
+shape = SubResource("RectangleShape2D_ekx32")

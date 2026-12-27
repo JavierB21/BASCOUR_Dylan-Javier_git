@@ -9,10 +9,17 @@ var direction : Vector2 = Vector2.ZERO
 
 signal DirectionChanged( new_direction: Vector2 )
 
+@export var max_hp : int = 12
+var hp : int = 12
+var invincible : float = 0.0
+
+@onready var hit_box : HitBox = $HitBox
 # Called when the node enters the scene tree for the first time.
 func _ready():
 	state_machine.Initialize(self)
-	pass # Replace with function body.
+	hp = max_hp
+	hit_box.Damaged.connect( TakeDamage )
+	pass 
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -23,7 +30,8 @@ func _process(delta: float) -> void:
 	direction.x = Input.get_action_strength("right") - Input.get_action_strength("left")
 	direction.y = Input.get_action_strength("down") - Input.get_action_strength("up")
 	direction = direction.normalized()
-	
+	invincible = max(invincible - delta, 0)
+	sprite_2d.visible = invincible <= 0 or int(invincible * 20) % 2 == 0
 	pass
 	## a chaque tic physique 
 func _physics_process(delta: float) -> void:
@@ -71,3 +79,12 @@ func UpdateAnimation(state : String) -> void:
 		animation_player.pause()
 	elif animation_player.current_animation != animation or not animation_player.is_playing():
 		animation_player.play(animation)
+# fonction pour prendre des dégats
+func TakeDamage( damage : int ) -> void:
+	if invincible > 0:
+		return
+	hp -= damage
+	invincible = 1.0
+	print("Vie du joueur : ", hp, " / ", max_hp)
+	if hp <= 0:
+		get_tree().reload_current_scene()
